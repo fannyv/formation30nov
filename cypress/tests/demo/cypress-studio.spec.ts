@@ -15,3 +15,15 @@ describe("Cypress Studio Demo", function () {
     // Extend test with Cypress Studio
   });
 });
+
+it('test', function() {
+  cy.visit('localhost:3000')
+  
+  cy.get('#root form.SignInForm-form').click();
+  cy.get('#username-helper-text').click();
+  cy.get('[name="password"]').click();
+  cy.get('#root span:nth-child(2)').click();
+  cy.get('[data-test="signin-remember-me"] [name="remember"]').check();
+  cy.get('#root span:nth-child(2)').click();
+  cy.get('[data-test="signin-remember-me"] [name="remember"]').uncheck();
+});
